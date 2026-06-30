@@ -1,0 +1,2 @@
+graph codegen && graph build
+goldsky subgraph deploy indexer/1.0.0
