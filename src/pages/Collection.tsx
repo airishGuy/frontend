@@ -3,7 +3,7 @@ import { gql } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import { useImageLoader } from '@/hooks/useImageLoader';
 import { useAccount } from 'wagmi';
-import { ethers, formatEther, formatUnits, getAddress, parseUnits } from 'ethers';
+import { ethers, EventLog, formatEther, formatUnits, getAddress, parseUnits } from 'ethers';
 import { useParams } from 'react-router-dom';
 
 import { useErrorPopup } from '@/hooks/useErrorPopup';
@@ -238,7 +238,7 @@ const Page = () => {
             console.log({ logs: response.logs });
 
             const filter = contract.filters.NFTCreated();
-            const events = await contract.queryFilter(filter, response.blockNumber);
+            const events = (await contract.queryFilter(filter, response.blockNumber)) as unknown as Array<EventLog>;
             console.log({ events });
 
             const eventObj = {
