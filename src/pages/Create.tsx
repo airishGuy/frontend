@@ -2,7 +2,7 @@
 import { FormInput } from "@/components/FormInput";
 import { FormTextArea } from "@/components/FormTextArea";
 import { ImagePreview } from "@/components/ImagePreview";
-import { ethers, parseUnits } from "ethers";
+import { ethers, EventLog, parseUnits } from "ethers";
 import { LoaderCircle } from 'lucide-react';
 import { FormEvent, useState } from "react";
 import NFTManager from "@/abi/NFTManager.json";
@@ -95,7 +95,7 @@ const Page = () => {
         console.log({ logs: response.logs });////
         // read event log
         const filter = contract.filters.CollectionCreated();
-        const events = await contract.queryFilter(filter, response.blockNumber);
+        const events = (await contract.queryFilter(filter, response.blockNumber)) as unknown as Array<EventLog>;
         console.log(events);
 
         const eventObj = {
