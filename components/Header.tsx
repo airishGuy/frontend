@@ -32,12 +32,7 @@ const Header = () => {
 
                     {/* Desktop Nav Items */}
                     <nav className="hidden md:flex items-center space-x-6">
-                        <Link
-                            to="/create"
-                            className="text-gray-600 hover:text-black font-semibold text-sm transition-colors duration-200 text-[18px]"
-                        >
-                            Create Collection
-                        </Link>
+                        
                         <Link
                             to="/profile"
                             className="text-gray-600 hover:text-black font-semibold text-sm transition-colors duration-200 text-[18px]"
@@ -49,6 +44,14 @@ const Header = () => {
                             className="text-gray-600 hover:text-black font-semibold text-sm transition-colors duration-200 text-[18px]"
                         >
                             Activity
+                        </Link>
+
+                        <Link
+                            to="/create"
+                            className="flex items-center gap-3 justify-center text-gray-600 font-semibold text-sm transition-colors duration-200 text-[18px] bg-black text-white rounded-full px-3 py-2"
+                        >
+                            <Plus className="w-5 h-5" />
+                            Create Collection
                         </Link>
                     </nav>
                 
@@ -64,14 +67,6 @@ const Header = () => {
       {isMenuOpen && (
         <div className="fixed inset-0 top-16 bg-[#f0f0f0] backdrop-blur-sm md:hidden">
           <nav className="max-w-6xl mx-auto px-4 py-6 space-y-2">
-            {/* Create Collection */}
-            <Link
-             to="/create"
-             onClick={() => setIsMenuOpen(false)}
-             className="w-full flex items-center gap-3 px-4 py-3 bg-[#f0f0f0] hover:from-gray-100 hover:to-gray-400 text-black font-semibold transition-all duration-200 border-b border-zinc-800/30">
-              <Plus className="w-5 h-5" />
-              Create Collection
-            </Link>
 
             {/* Profile */}
             <Link
@@ -89,6 +84,15 @@ const Header = () => {
               className="w-full flex items-center gap-3 px-4 py-3 bg-[#f0f0f0] hover:from-gray-100 hover:to-gray-400 text-black font-semibold transition-all duration-200 border-b border-zinc-800/30"
             >
               Activity
+            </Link>
+
+            {/* Create Collection */}
+            <Link
+             to="/create"
+             onClick={() => setIsMenuOpen(false)}
+             className="w-full flex items-center gap-3 px-4 py-3 bg-[#f0f0f0] hover:from-gray-100 hover:to-gray-400 text-black font-semibold transition-all duration-200 border-b border-zinc-800/30 bg-black text-white rounded-full px-6 py-2">
+              <Plus className="w-5 h-5" />
+              Create Collection
             </Link>
 
           </nav>

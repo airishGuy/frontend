@@ -406,7 +406,7 @@ const Page = () => {
                         <div className="space-y-3 pt-4">
                             <button
                                 onClick={handleMint}
-                                className="w-full bg-gray-900 hover:bg-gray-700 text-white font-bold py-4 px-8 rounded-lg disabled:bg-gray-400 disabled:cursor-not-allowed transition-all duration-200 shadow flex items-center justify-center gap-2 shrink-0"
+                                className="w-full bg-gray-900 hover:bg-gray-700 text-white font-bold py-4 px-8 rounded-lg disabled:bg-gray-400 disabled:cursor-not-allowed transition-all duration-200 shadow flex items-center justify-center gap-2 shrink-0 cursor-pointer"
                             >
                                 {isMinting ? "Minting..." : "Mint NFT"}
                             </button>
@@ -436,7 +436,7 @@ const Page = () => {
                                         <button
                                             onClick={handleUpdatePrice}
                                             disabled={isUpdatingPrice || !newPriceInput}
-                                            className="bg-gray-700 hover:bg-gray-600 disabled:bg-gray-800 disabled:cursor-not-allowed text-white font-semibold px-5 py-3 rounded-lg transition-colors text-sm shrink-0"
+                                            className="bg-gray-700 hover:bg-gray-600 disabled:bg-gray-800 disabled:cursor-not-allowed text-white font-semibold px-5 py-3 rounded-lg transition-colors text-sm shrink-0 cursor-pointer"
                                         >
                                             {isUpdatingPrice ? "Updating..." : "Update Price"}
                                         </button>
